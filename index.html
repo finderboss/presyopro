@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PresyoPro — Field Quotation &amp; Invoice App for Philippine Builders</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+       <a href="#top" class="logo">
+        <img src="icon.png" alt="PresyoPro Logo" class="logo-mark" />
+        <span>PresyoPro</span>
+      </a>
+      <nav class="nav">
+        <a href="#how">How It Works</a>
+        <a href="#calculator">Time &amp; Cost Savings</a>
+        <a href="#pricing">Prepaid Load</a>
+        <button type="button" onclick="togglePrivacy(true)">Privacy Policy</button>
+      </nav>
+      <a href="#pricing" class="cta-sm">Install on Android</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">Taglish Voice-to-PDF Estimator for PH Trades</div>
+        <h1>Send the quote <u>before you leave</u> the client’s site.</h1>
+        <p class="lead">
+          Record a 10-second voice note in English or Taglish after your ocular inspection. PresyoPro structures your materials, labor, and 12% VAT into a signed PDF ready for Viber or Messenger.
+        </p>
+        <div class="cta-row">
+          <a href="#pricing" class="btn-dark">Get Early Access on Google Play</a>
+          <a href="#how" class="btn-outline">See Field Workflow</a>
+        </div>
+        <div class="proof-strip">
+          <div class="proof-stat">
+            <strong>5 Free Quotes</strong>
+            <span>Included on first install</span>
+          </div>
+          <div class="proof-stat">
+            <strong>₱49 Load</strong>
+            <span>No forced monthly fees</span>
+          </div>
+          <div class="proof-stat">
+            <strong>100% Offline</strong>
+            <span>Price Book, edits &amp; PDFs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <div class="wb-bar">
+          <div class="wb-title">
+            <span class="wb-dot"></span>
+            <span>LIVE QUOTATION PREVIEW</span>
+          </div>
+          <div class="wb-presets">
+            <button type="button" class="preset-btn active" id="tab-solar" onclick="selectPreset('solar')">Solar</button>
+            <button type="button" class="preset-btn" id="tab-cart" onclick="selectPreset('cart')">Food Cart</button>
+            <button type="button" class="preset-btn" id="tab-it" onclick="selectPreset('it')">Software</button>
+          </div>
+        </div>
+
+        <div class="wb-input-area">
+          <div class="wb-input-label">
+            <span>Type or test a Taglish scope note below:</span>
+            <span>Interactive</span>
+          </div>
+          <div class="wb-prompt-row">
+            <input id="custom-scope" class="wb-input" type="text" value="12 pcs 550W solar panel, 6kW hybrid inverter, 30m PV cable + labor" />
+            <button type="button" class="wb-run" onclick="applyCustomNote()">Update PDF</button>
+          </div>
+        </div>
+
+        <div class="a4-sheet">
+          <div class="a4-head">
+            <div>
+              <div class="a4-biz">Sinag Power &amp; Electrical PH</div>
+              <div class="a4-sub" id="doc-client">Client: Engr. Marco Reyes • Quezon City</div>
+            </div>
+            <div class="a4-right">
+              <span class="a4-badge">QUOTATION</span>
+              <div class="a4-sub a4-num" id="doc-num">QT-2026-89571</div>
+            </div>
+          </div>
+
+          <table class="a4-table">
+            <thead>
+              <tr>
+                <th>Item Description</th>
+                <th>Qty</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="doc-rows"></tbody>
+          </table>
+
+          <div class="a4-footer">
+            <label class="vat-toggle">
+              <input type="checkbox" id="vat-check" checked onchange="renderTotals()" />
+              <span>Include 12% BIR VAT</span>
+            </label>
+            <div class="a4-totals">
+              <div id="doc-sub" class="a4-sub">Subtotal: ₱222,000.00</div>
+              <div class="a4-grand" id="doc-grand">₱248,640.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="how" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Built For Real Site Visits</div>
+        <h2>From ocular inspection to signed downpayment in three steps.</h2>
+        <p class="sec-desc">No laptop required. Every screen is built for one-handed use in bright outdoor sunlight.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01 • CAPTURE SCOPE</div>
+          <h3>Speak in Taglish or paste site notes</h3>
+          <p>Mention quantities, brand specs, and labor. PresyoPro pulls matching rates from your saved PHP Price Book and separates materials from service fees.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02 • CHECK YOUR MARGIN</div>
+          <h3>Adjust markup with Private Margin Guard</h3>
+          <p>Inspect your supplier base cost and net profit right on screen while editing—your internal cost figures are stripped automatically before PDF export.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03 • SIGN &amp; COLLECT</div>
+          <h3>Capture finger signature &amp; log GCash DP</h3>
+          <p>Stamp your authorized signature, let the client sign directly on your phone screen, share the PDF on Viber, and log 50% downpayments when paid.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator" class="sec">
+    <div class="wrap">
+      <div class="calc-box">
+        <div>
+          <div class="sec-eyebrow">Estimator Efficiency Calculator</div>
+          <h2>How much admin time do you spend typing estimates?</h2>
+          <p class="sec-desc">Most contractors spend 45–60 minutes formatting each Excel quotation at night. Adjust your monthly quote volume to see what you save.</p>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Quotes sent per month</span>
+              <span id="q-count-label" class="accent-text">12 quotes / mo</span>
+            </div>
+            <input type="range" id="q-slider" min="4" max="50" value="12" oninput="updateCalc()" />
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <small>ESTIMATED TIME RECOVERED PER MONTH</small>
+          <div class="calc-big" id="hours-saved">9.0 Hours</div>
+          <p class="calc-note" id="load-cost-note">
+            Using PresyoPro Negosyo Load, 12 AI quotes cost only <strong>₱51.00/month</strong>—less than a single cup of coffee.
+          </p>
+          <div class="calc-foot">Faster quotes mean higher close rates before competitors even reply.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Transparent Prepaid Pricing</div>
+        <h2>Top up like mobile load. No monthly lock-in.</h2>
+        <p class="sec-desc">Every install starts with <strong>5 Free AI Quotes</strong>. Top up via GCash, Maya, Load, or Card only when you have active client bids.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="load-card">
+          <div>
+            <div class="load-title">Starter Load</div>
+            <div class="load-amt">₱49 <span>/ 10 credits</span></div>
+            <div class="load-unit">₱4.90 per AI quotation</div>
+            <ul class="load-list">
+              <li>10 Voice or Text AI Quotations</li>
+              <li>Credits never expire</li>
+              <li>Branded Logo + Dual E-Signature PDFs</li>
+              <li>Pay via GCash, Maya, Load or Card</li>
+            </ul>
+          </div>
+          <a href="#top" class="btn-card">Try 5 Free Quotes First</a>
+        </div>
+
+        <div class="load-card featured">
+          <div class="tag-pop">MOST POPULAR</div>
+          <div>
+            <div class="load-title">Negosyo Pack</div>
+            <div class="load-amt">₱149 <span>/ 35 credits</span></div>
+            <div class="load-unit">₱4.25 per quote • +5 Bonus Credits</div>
+            <ul class="load-list">
+              <li>35 Voice or Text AI Quotations</li>
+              <li>Credits never expire</li>
+              <li>Unlimited Custom PHP Price Book</li>
+              <li>Invoice &amp; Downpayment Ledger</li>
+            </ul>
+          </div>
+          <a href="#top" class="btn-card">Choose Negosyo Pack</a>
+        </div>
+
+        <div class="load-card">
+          <div>
+            <div class="load-title">Contractor Pro</div>
+            <div class="load-amt">₱349 <span>/ 100 credits</span></div>
+            <div class="load-unit">₱3.49 per quote • Lowest rate</div>
+            <ul class="load-list">
+              <li>100 Voice or Text AI Quotations</li>
+              <li>Unlocks Sent-Quote Revision Mode</li>
+              <li>Credits never expire</li>
+              <li>Priority AI Processing</li>
+            </ul>
+          </div>
+          <a href="#top" class="btn-card">Choose Contractor Pro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div><strong>PresyoPro</strong> • Built in Metro Manila for Philippine Builders, Technicians &amp; Creators</div>
+      <div class="foot-links">
+        <button type="button" onclick="togglePrivacy(true)">Privacy Policy</button>
+        <a href="mailto:support@tvimobilesolutions.com">support@tvimobilesolutions.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="privacy-modal" class="modal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span>PresyoPro Privacy Policy</span>
+        <button type="button" class="modal-close" onclick="togglePrivacy(false)">✕</button>
+      </div>
+      <div class="modal-content">
+        <p><strong>Effective Date:</strong> December 2026</p>
+        <p class="mt-8"><strong>PresyoPro: AI Quote &amp; Invoice</strong> respects your privacy and keeps your business records under your control.</p>
+        <h4>1. Local On-Device Storage</h4>
+        <p>Your business profile, company logo, Price Book rates, client details, quotations, invoices, and e-signatures are stored locally in an SQLite database on your device.</p>
+        <h4>2. Microphone &amp; Voice Scope Capture</h4>
+        <p>When you record a voice walkthrough, audio is temporarily captured on your device and transmitted securely via Firebase AI Logic solely to generate your itemized quotation. Recordings are never sold or used for advertising.</p>
+        <h4>3. Camera &amp; Photo Library</h4>
+        <p>Used only when you explicitly choose a company logo or attach site photos to a document.</p>
+        <h4>4. Google Play Billing</h4>
+        <p>Prepaid AI Credit top-ups are processed by Google Play. We never see or store your GCash, Maya, or card credentials.</p>
+        <h4>5. Contact</h4>
+        <p>Questions? Email <a href="mailto:support@tvimobilesolutions.com" class="accent-link">support@tvimobilesolutions.com</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
